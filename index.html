@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inscrição — Evento Entre Parentes</title>
+  <meta name="description" content="Inscrição para o Evento Entre Parentes (maiores de 15 anos).">
+  <meta name="theme-color" content="#FF5106">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --field: #f5f5f5;
+      --ink: #0c0c0c;
+      --muted: #666666;
+      --soft: #9a9a9a;
+      --line: #ececec;
+      --accent: #ff5106;
+      --accent-dark: #e04500;
+      --accent-tint: #fff1ea;
+      --ok: #12a150;
+      --err: #e5341d;
+      --r-sm: 12px;
+      --r-md: 18px;
+      --r-lg: 28px;
+      --pill: 999px;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--muted);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: var(--accent); color: #fff; }
+
+    /* ---------- Fundo de quadradinhos ---------- */
+    .pixels {
+      position: absolute; inset: 0 0 auto 0; height: 620px; z-index: 0; pointer-events: none;
+      -webkit-mask-image: radial-gradient(ellipse 70% 80% at 50% 0%, #000 30%, transparent 75%);
+              mask-image: radial-gradient(ellipse 70% 80% at 50% 0%, #000 30%, transparent 75%);
+    }
+    .pixels { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88'%3E%3Cg fill='%23ededed'%3E%3Crect x='3' y='3' width='16' height='16' rx='2'/%3E%3Crect x='47' y='25' width='16' height='16' rx='2'/%3E%3Crect x='25' y='47' width='16' height='16' rx='2' fill='%23f3f3f3'/%3E%3Crect x='69' y='69' width='16' height='16' rx='2'/%3E%3Crect x='69' y='3' width='16' height='16' rx='2' fill='%23f3f3f3'/%3E%3C/g%3E%3C/svg%3E"); background-size: 88px 88px; }
+    .spark { position: absolute; width: 14px; height: 14px; border-radius: 3px; background: var(--accent); z-index: 0; }
+    .spark.s1 { top: 330px; left: 4%; opacity: .9; }
+    .spark.s2 { top: 430px; left: 9%; opacity: .45; }
+    .spark.s3 { top: 250px; right: 6%; opacity: .6; }
+    .spark.s4 { top: 470px; right: 12%; opacity: .3; width: 10px; height: 10px; }
+    @media (max-width: 640px) { .spark { display: none; } }
+
+    .wrap { position: relative; z-index: 1; max-width: 720px; margin: 0 auto; padding: 0 16px; }
+
+    /* ---------- Barra superior ---------- */
+    .nav {
+      margin-top: 20px; display: flex; align-items: center; justify-content: space-between;
+      background: rgba(255,255,255,.85); backdrop-filter: blur(10px);
+      border: 1px solid var(--line); border-radius: var(--pill);
+      padding: 10px 10px 10px 20px;
+      box-shadow: 0 1px 2px rgba(0,0,0,.03), 0 8px 24px rgba(0,0,0,.04);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 600; font-size: 1.05rem; letter-spacing: -.01em; }
+    .brand svg { width: 26px; height: 26px; }
+    .status {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--ink); color: #fff; font-size: .85rem; font-weight: 500;
+      padding: 9px 16px; border-radius: var(--pill);
+    }
+    .status i { width: 8px; height: 8px; border-radius: 50%; background: #2ee27a; box-shadow: 0 0 0 3px rgba(46,226,122,.25); }
+
+    /* ---------- Hero ---------- */
+    .hero { text-align: center; padding: 64px 0 40px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+      padding: 6px 14px; border-radius: var(--pill);
+      font-size: .78rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase;
+    }
+    .badge b { color: var(--accent); font-weight: 600; }
+    h1 {
+      color: var(--ink); font-weight: 500; letter-spacing: -.035em; line-height: 1.05;
+      font-size: clamp(2.3rem, 7vw, 3.9rem); margin: 20px 0 16px;
+    }
+    h1 span { color: var(--accent); }
+    .lead { max-width: 520px; margin: 0 auto; font-size: 1.08rem; }
+    .lead strong { color: var(--ink); font-weight: 500; }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 22px; }
+    .meta:empty { display: none; }
+    .meta span {
+      background: var(--surface); border: 1px solid var(--line); color: var(--ink);
+      padding: 8px 16px; border-radius: var(--pill); font-size: .9rem; font-weight: 500;
+    }
+
+    /* ---------- Cartão ---------- */
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg);
+      padding: 28px 20px; margin-bottom: 40px;
+      box-shadow: 0 1px 2px rgba(0,0,0,.03), 0 24px 60px -20px rgba(0,0,0,.10);
+    }
+    @media (min-width: 600px) { .card { padding: 44px 48px; } }
+
+    .section { padding-bottom: 32px; margin-bottom: 32px; border-bottom: 1px solid var(--line); }
+    .section:last-of-type { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+    .sec-head { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+    .sec-num {
+      flex: none; width: 40px; height: 40px; border-radius: var(--r-sm);
+      display: grid; place-items: center; font-weight: 600; font-size: .9rem;
+      background: var(--accent-tint); color: var(--accent);
+    }
+    .sec-head h2 { margin: 0; color: var(--ink); font-weight: 500; font-size: 1.3rem; letter-spacing: -.02em; }
+    .sec-head p { margin: 0; font-size: .88rem; }
+
+    .field { margin-bottom: 18px; }
+    .row { display: grid; gap: 0 14px; grid-template-columns: 1fr; }
+    @media (min-width: 600px) { .row.two { grid-template-columns: 1fr 1fr; } }
+    label { display: block; color: var(--ink); font-weight: 500; font-size: .9rem; margin-bottom: 8px; }
+    .req { color: var(--accent); }
+    .hint { color: var(--soft); font-size: .82rem; margin-top: 6px; }
+
+    input[type=text], input[type=email], input[type=tel], input[type=number], input[type=date], select, textarea {
+      width: 100%; font: inherit; font-size: 1rem; color: var(--ink);
+      padding: 14px 16px; border: 1px solid transparent; border-radius: var(--r-sm);
+      background: var(--field); transition: border-color .15s, box-shadow .15s, background .15s;
+      -webkit-appearance: none; appearance: none; min-height: 52px;
+    }
+    input::placeholder, textarea::placeholder { color: #b3b3b3; }
+    input:hover, select:hover, textarea:hover { background: #f0f0f0; }
+    input:focus, select:focus, textarea:focus {
+      outline: none; background: #fff; border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(255,81,6,.12);
+    }
+    .invalid input[type=text], .invalid input[type=date], .invalid .drop { border-color: var(--err); background: #fff6f5; }
+    .error-msg { display: none; align-items: center; gap: 6px; color: var(--err); font-size: .82rem; margin-top: 6px; }
+    .error-msg::before { content: "!"; display: inline-grid; place-items: center; width: 15px; height: 15px; border-radius: 50%; background: var(--err); color: #fff; font-size: .65rem; font-weight: 700; flex: none; }
+    .invalid .error-msg { display: flex; }
+
+    /* ---------- Escolha de ocupação ---------- */
+    .choices { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 600px) { .choices { grid-template-columns: repeat(3, 1fr); gap: 12px; } }
+    .choice .txt { display: flex; flex-direction: column; gap: 2px; padding-right: 22px; }
+    .choice {
+      position: relative; margin: 0; cursor: pointer;
+      border: 1.5px solid var(--line); border-radius: var(--r-md);
+      padding: 18px 16px; background: #fff;
+      display: flex; flex-direction: column; gap: 12px;
+      transition: border-color .15s, box-shadow .15s, transform .1s;
+    }
+    .choice:hover { border-color: #d6d6d6; }
+    .choice:active { transform: scale(.99); }
+    .choice input { position: absolute; opacity: 0; pointer-events: none; }
+    .choice .ico {
+      width: 42px; height: 42px; border-radius: var(--r-sm); background: var(--field);
+      display: grid; place-items: center; color: var(--ink); transition: background .15s, color .15s;
+    }
+    .choice .ico svg { width: 22px; height: 22px; }
+    .choice .t { color: var(--ink); font-weight: 500; font-size: 1rem; }
+    .choice .s { font-size: .82rem; color: var(--soft); }
+    .choice.on .s { color: var(--accent); font-weight: 500; }
+    @media (max-width: 599px) {
+      .choice { flex-direction: row; align-items: center; padding: 14px; gap: 14px; }
+      .choice .dot { top: 50%; transform: translateY(-50%); }
+    }
+    .choice .dot {
+      position: absolute; top: 16px; right: 16px; width: 20px; height: 20px; border-radius: 50%;
+      border: 1.5px solid #d0d0d0; transition: all .15s;
+    }
+    .choice.on { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(255,81,6,.10); }
+    .choice.on .ico { background: var(--accent); color: #fff; }
+    .choice.on .dot { border: 6px solid var(--accent); }
+    .choice:has(input:focus-visible) { box-shadow: 0 0 0 4px rgba(255,81,6,.25); }
+    .invalid .choice { border-color: var(--err); }
+
+    .cond { display: none; animation: rise .25s ease; }
+    #cond-classe, #cond-pagamento { margin-top: 18px; }
+    #cond-classe.show + #cond-profissao { margin-top: 0; }
+    #cond-profissao { margin-top: 18px; }
+    .cond.show { display: block; }
+    @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+    /* ---------- Cartão de pagamento (preto) ---------- */
+    .pay {
+      position: relative; overflow: hidden;
+      background: var(--ink); color: #fff; border-radius: var(--r-md);
+      padding: 22px 22px 20px;
+    }
+    .pay::after {
+      content: ""; position: absolute; right: -40px; top: -40px; width: 160px; height: 160px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,81,6,.55), rgba(255,81,6,0) 70%);
+    }
+    .pay-label { font-size: .8rem; color: #a3a3a3; text-transform: uppercase; letter-spacing: .08em; }
+    .pay-value { font-size: 2rem; font-weight: 500; letter-spacing: -.03em; margin: 2px 0 16px; }
+    .pay-value strong { font-weight: 500; }
+    .pay-data {
+      white-space: pre-line; font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+      font-size: .85rem; color: #e5e5e5; line-height: 1.7; position: relative; z-index: 1;
+    }
+    .copy {
+      position: relative; z-index: 1; margin-top: 14px;
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,.1); color: #fff; border: 1px solid rgba(255,255,255,.15);
+      font: inherit; font-size: .85rem; font-weight: 500; padding: 8px 14px; border-radius: var(--pill);
+      cursor: pointer; transition: background .15s;
+    }
+    .copy:hover { background: rgba(255,255,255,.18); }
+    .copy svg { width: 15px; height: 15px; }
+
+    /* ---------- Upload ---------- */
+    .drop {
+      display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 0;
+      border: 1.5px dashed #d9d9d9; border-radius: var(--r-md); background: #fcfcfc;
+      padding: 30px 20px; text-align: center; cursor: pointer;
+      transition: border-color .15s, background .15s;
+    }
+    .drop:hover, .drop.drag { border-color: var(--accent); background: var(--accent-tint); }
+    .drop input { display: none; }
+    .drop .up {
+      width: 52px; height: 52px; border-radius: 50%; background: var(--ink); color: #fff;
+      display: grid; place-items: center;
+    }
+    .drop .up svg { width: 22px; height: 22px; }
+    .drop .dt { color: var(--ink); font-weight: 500; }
+    .drop .dt u { color: var(--accent); text-decoration: none; }
+    .drop .hint { margin: 0; }
+    .preview {
+      display: none; align-items: center; gap: 14px;
+      border: 1px solid var(--line); border-radius: var(--r-md); padding: 12px;
+    }
+    .preview.show { display: flex; }
+    .preview img { width: 64px; height: 64px; object-fit: cover; border-radius: var(--r-sm); }
+    .pdf-icon {
+      display: none; width: 64px; height: 64px; border-radius: var(--r-sm); place-items: center;
+      background: var(--accent-tint); color: var(--accent); font-weight: 600; font-size: .85rem;
+    }
+    .preview .info { flex: 1; min-width: 0; }
+    #preview-info { color: var(--ink); font-weight: 500; font-size: .92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .preview .ok { color: var(--ok); font-size: .8rem; }
+    .preview button {
+      flex: none; background: var(--field); border: 0; color: var(--ink); font: inherit; font-size: .85rem; font-weight: 500;
+      padding: 8px 14px; border-radius: var(--pill); cursor: pointer;
+    }
+    .preview button:hover { background: #ebebeb; }
+
+    /* ---------- Consentimento ---------- */
+    .check {
+      display: flex; gap: 12px; align-items: flex-start; font-size: .9rem;
+      background: var(--field); border-radius: var(--r-md); padding: 16px;
+    }
+    .check input { margin-top: 3px; accent-color: var(--accent); width: 18px; height: 18px; flex: none; }
+    .check label { font-weight: 400; color: var(--muted); margin: 0; }
+
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+    /* ---------- Botões ---------- */
+    button.submit {
+      width: 100%; margin-top: 26px; padding: 17px 24px; min-height: 58px;
+      font: inherit; font-weight: 500; font-size: 1.02rem;
+      color: #fff; background: var(--accent); border: 0; border-radius: var(--pill);
+      cursor: pointer; transition: background .15s, transform .05s, box-shadow .15s;
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      box-shadow: 0 10px 24px -10px rgba(255,81,6,.7);
+    }
+    button.submit:hover { background: var(--accent-dark); }
+    button.submit:active { transform: translateY(1px); }
+    button.submit:disabled { opacity: .75; cursor: progress; }
+    button.submit .arrow { width: 18px; height: 18px; transition: transform .15s; }
+    button.submit:hover .arrow { transform: translateX(3px); }
+    .loading .arrow { display: none; }
+    .spinner {
+      width: 18px; height: 18px; border-radius: 50%;
+      border: 2px solid rgba(255,255,255,.4); border-top-color: #fff;
+      animation: spin .8s linear infinite; display: none;
+    }
+    .loading .spinner { display: inline-block; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .alert {
+      display: none; margin-top: 16px; padding: 14px 16px; border-radius: var(--r-md);
+      background: #fff1ef; color: var(--err); font-size: .9rem; border: 1px solid #ffd9d3;
+    }
+    .alert.show { display: block; }
+
+    /* ---------- Sucesso ---------- */
+    .success { display: none; text-align: center; padding: 16px 0 8px; }
+    .success.show { display: block; animation: rise .3s ease; }
+    .success .tick {
+      width: 72px; height: 72px; border-radius: 50%; margin: 0 auto 20px;
+      background: var(--accent); color: #fff; display: grid; place-items: center;
+      box-shadow: 0 0 0 10px var(--accent-tint);
+    }
+    .success .tick svg { width: 32px; height: 32px; }
+    .success h2 { color: var(--ink); font-weight: 500; letter-spacing: -.03em; font-size: 2rem; margin: 0 0 8px; }
+    .success .ref-box {
+      display: inline-flex; flex-direction: column; gap: 2px; margin-top: 18px;
+      background: var(--ink); color: #fff; border-radius: var(--r-md); padding: 14px 26px;
+    }
+    .success .ref-box small { color: #a3a3a3; font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; }
+    .success .ref { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 1.4rem; letter-spacing: .04em; }
+    .success .again {
+      margin-top: 24px; background: #fff; color: var(--ink); border: 1px solid var(--line);
+      padding: 12px 22px; border-radius: var(--pill); font: inherit; font-weight: 500; cursor: pointer;
+    }
+    .success .again:hover { border-color: var(--ink); }
+
+    footer { text-align: center; color: var(--soft); font-size: .82rem; padding: 0 16px 40px; }
+  </style>
+</head>
+<body>
+  <div class="pixels" aria-hidden="true"></div>
+  <span class="spark s1" aria-hidden="true"></span>
+  <span class="spark s2" aria-hidden="true"></span>
+  <span class="spark s3" aria-hidden="true"></span>
+  <span class="spark s4" aria-hidden="true"></span>
+
+  <div class="wrap">
+    <nav class="nav">
+      <div class="brand">
+        <svg viewBox="0 0 26 26" fill="none" aria-hidden="true">
+          <circle cx="9" cy="9" r="5.5" fill="#FF5106"/>
+          <circle cx="17" cy="9" r="5.5" fill="#0c0c0c"/>
+          <circle cx="13" cy="17" r="5.5" fill="#FF5106" fill-opacity=".55"/>
+        </svg>
+        Entre Parentes
+      </div>
+      <div class="status"><i></i>Inscrições abertas</div>
+    </nav>
+
+    <header class="hero">
+      <div class="badge">Encontro de família · <b>15+</b></div>
+      <h1>Inscrição — Evento<br><span>Entre Parentes</span></h1>
+      <p class="lead">Bem-vindo(a)! Estamos felizes por contar contigo neste encontro de família. A participação é <strong>exclusiva para maiores de 15 anos</strong>.</p>
+      <div class="meta" id="meta"></div>
+    </header>
+
+    <main class="card">
+      <form id="form" novalidate>
+
+        <section class="section">
+          <div class="sec-head">
+            <div class="sec-num">01</div>
+            <div><h2>Dados pessoais</h2><p>Todos os campos são obrigatórios.</p></div>
+          </div>
+
+          <div class="field">
+            <label for="nome">Nome completo <span class="req">*</span></label>
+            <input type="text" id="nome" autocomplete="name" maxlength="120" placeholder="O teu nome completo">
+            <div class="error-msg">Indica o teu nome completo.</div>
+          </div>
+
+          <div class="field">
+            <label for="nascimento">Data de nascimento <span class="req">*</span></label>
+            <input type="date" id="nascimento">
+            <div class="hint" id="nascimento-hint"></div>
+            <div class="error-msg" id="nascimento-error">Indica a tua data de nascimento.</div>
+          </div>
+
+          <div class="row two">
+            <div class="field">
+              <label for="pai">Nome do pai <span class="req">*</span></label>
+              <input type="text" id="pai" maxlength="120" placeholder="Nome completo do pai">
+              <div class="error-msg">Indica o nome do teu pai.</div>
+            </div>
+            <div class="field">
+              <label for="mae">Nome da mãe <span class="req">*</span></label>
+              <input type="text" id="mae" maxlength="120" placeholder="Nome completo da mãe">
+              <div class="error-msg">Indica o nome da tua mãe.</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="sec-head">
+            <div class="sec-num">02</div>
+            <div><h2>Ocupação</h2><p>O valor da inscrição depende da tua ocupação.</p></div>
+          </div>
+
+          <div class="field" id="ocupacao-field">
+            <label>Qual é a tua ocupação atual? <span class="req">*</span></label>
+            <div class="choices">
+              <label class="choice">
+                <input type="radio" name="ocupacao" value="Estudante">
+                <span class="dot"></span>
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span>
+                <span class="txt"><span class="t">Estudante</span><span class="s" id="sub-Estudante"></span></span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="ocupacao" value="Trabalhador">
+                <span class="dot"></span>
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></span>
+                <span class="txt"><span class="t">Trabalhador</span><span class="s" id="sub-Trabalhador"></span></span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="ocupacao" value="Trabalhador-estudante">
+                <span class="dot"></span>
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M9 7h7M9 11h5"/></svg></span>
+                <span class="txt"><span class="t">Trabalhador-estudante</span><span class="s" id="sub-Trabalhador-estudante"></span></span>
+              </label>
+            </div>
+            <div class="error-msg">Escolhe uma opção.</div>
+          </div>
+
+          <div class="cond" id="cond-classe">
+            <div class="field">
+              <label for="classe">Que classe frequentas? <span class="req">*</span></label>
+              <input type="text" id="classe" maxlength="80" placeholder="Ex.: 10.ª classe, 2.º ano da universidade">
+              <div class="error-msg">Indica a classe que frequentas.</div>
+            </div>
+          </div>
+
+          <div class="cond" id="cond-profissao">
+            <div class="field">
+              <label for="profissao">Qual é a tua profissão? <span class="req">*</span></label>
+              <input type="text" id="profissao" maxlength="80" placeholder="Ex.: Engenheiro, Enfermeira, Comerciante">
+              <div class="error-msg">Indica a tua profissão.</div>
+            </div>
+          </div>
+
+          <div class="cond" id="cond-pagamento">
+            <div class="pay">
+              <div class="pay-label">Valor da inscrição</div>
+              <div class="pay-value"><strong id="valor"></strong></div>
+              <div class="pay-data"></div>
+              <button type="button" class="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copiar dados</span></button>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="sec-head">
+            <div class="sec-num">03</div>
+            <div><h2>Comprovativo de pagamento</h2><p>Depois de transferires, anexa o comprovativo.</p></div>
+          </div>
+
+          <div class="field" id="foto-field">
+            <label class="drop" id="drop" for="foto">
+              <input type="file" id="foto" accept="image/jpeg,image/png,application/pdf,.jpg,.jpeg,.png,.pdf">
+              <span class="up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m6 10 6-6 6 6"/><path d="M4 20h16"/></svg></span>
+              <span class="dt"><u>Anexa o comprovativo</u> ou arrasta para aqui <span class="req">*</span></span>
+              <span class="hint">JPG, PNG ou PDF · máx. 10 MB</span>
+            </label>
+            <div class="preview" id="preview">
+              <img id="preview-img" alt="">
+              <div class="pdf-icon" id="pdf-icon">PDF</div>
+              <div class="info">
+                <div id="preview-info"></div>
+                <div class="ok">✓ Pronto para enviar</div>
+              </div>
+              <button type="button" id="remove">Remover</button>
+            </div>
+            <div class="error-msg" id="foto-error">Anexa o comprovativo de pagamento.</div>
+          </div>
+
+          <div class="hp" aria-hidden="true">
+            <label for="website">Website</label>
+            <input type="text" id="website" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="field">
+            <div class="check">
+              <input type="checkbox" id="consentimento">
+              <label for="consentimento">Autorizo a organização a guardar estes dados apenas para a organização do Evento Entre Parentes. <span class="req">*</span></label>
+            </div>
+            <div class="error-msg">É necessário aceitar para concluir a inscrição.</div>
+          </div>
+
+          <button type="submit" class="submit" id="submit">
+            <span class="spinner"></span>
+            <span id="submit-label">Enviar inscrição</span>
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </button>
+          <div class="alert" id="alert"></div>
+        </section>
+      </form>
+
+      <div class="success" id="success">
+        <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></div>
+        <h2>Inscrição recebida!</h2>
+        <p>Obrigado, <span id="success-name"></span>. Vamos confirmar o teu pagamento e entrar em contacto.</p>
+        <div class="ref-box"><small>Código de inscrição</small><span class="ref" id="success-ref"></span></div>
+        <p class="hint">Guarda este código.</p>
+        <button type="button" class="again" id="again">Inscrever outra pessoa</button>
+      </div>
+    </main>
+  </div>
+
+  <footer>© Evento Entre Parentes · Os teus dados são usados apenas para a organização do evento.</footer>
+
+  <script>
+    /* =========================================================
+       CONFIGURAÇÃO — edite apenas esta parte
+       ========================================================= */
+    const CONFIG = {
+      // URL do Web App do Google Apps Script (termina em /exec)
+      SCRIPT_URL: "https://script.google.com/macros/s/AKfycbwvFntXchPiutbB1Kq3GVuevldMkvlfFK0kZCRQPSXkg_SSHwWoztgtsfZVWH8bID1QqQ/exec",
+
+      // Detalhes do evento no topo (deixe "" para esconder)
+      DATA: "",
+      LOCAL: "",
+
+      IDADE_MINIMA: 15,
+      // Valor por ocupação
+      VALORES: {
+        "Estudante": "2.000 Kz",
+        "Trabalhador": "50.000 Kz",
+        "Trabalhador-estudante": "3.500 Kz"
+      },
+
+      // Dados para transferência (aparecem por baixo do valor). Use \n para mudar de linha.
+      DADOS_PAGAMENTO: "IBAN: AO06 0000 0000 0000 0000 0000 0 (substituir)\nTitular: (nome do titular)\nBanco: (nome do banco)",
+
+      TAMANHO_MAX: 10 * 1024 * 1024,   // 10 MB
+      IMAGEM_LADO_MAX: 1800,
+      IMAGEM_TAMANHO_ALVO: 1_200_000
+    };
+    /* ========================================================= */
+
+    const $ = (id) => document.getElementById(id);
+    const form = $("form");
+    let fileData = null; // { base64, mimeType, name, size }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    /* ---------- Data máxima = hoje menos IDADE_MINIMA anos ---------- */
+    function dataLimite() {
+      const t = new Date();
+      const d = new Date(t.getFullYear() - CONFIG.IDADE_MINIMA, t.getMonth(), t.getDate());
+      if (d.getMonth() !== t.getMonth()) d.setDate(0); // 29/02 → 28/02
+      return d;
+    }
+    const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    const pt = (d) => d.toLocaleDateString("pt-PT");
+
+    (function init() {
+      const meta = $("meta");
+      if (CONFIG.DATA) meta.insertAdjacentHTML("beforeend", `<span>📅 ${escapeHtml(CONFIG.DATA)}</span>`);
+      if (CONFIG.LOCAL) meta.insertAdjacentHTML("beforeend", `<span>📍 ${escapeHtml(CONFIG.LOCAL)}</span>`);
+      const lim = dataLimite();
+      $("nascimento").max = iso(lim);
+      $("nascimento").min = "1900-01-01";
+      $("nascimento-hint").textContent = `Só podem participar pessoas nascidas até ${pt(lim)}.`;
+      document.querySelectorAll(".pay-data").forEach(el => el.textContent = CONFIG.DADOS_PAGAMENTO);
+      Object.entries(CONFIG.VALORES).forEach(([k, v]) => { const el = $("sub-" + k); if (el) el.textContent = v; });
+      document.querySelectorAll(".copy").forEach(btn => btn.addEventListener("click", async () => {
+        const label = btn.querySelector("span");
+        try {
+          await navigator.clipboard.writeText(CONFIG.DADOS_PAGAMENTO);
+          label.textContent = "Copiado!";
+        } catch (_) {
+          label.textContent = "Selecciona e copia manualmente";
+        }
+        setTimeout(() => label.textContent = "Copiar dados", 2000);
+      }));
+    })();
+
+    /* ---------- Lógica condicional ---------- */
+    const precisaClasse = (o) => o === "Estudante" || o === "Trabalhador-estudante";
+    const precisaProfissao = (o) => o === "Trabalhador" || o === "Trabalhador-estudante";
+
+    function ocupacao() {
+      const r = form.querySelector('input[name="ocupacao"]:checked');
+      return r ? r.value : "";
+    }
+    form.querySelectorAll('input[name="ocupacao"]').forEach(r => r.addEventListener("change", () => {
+      const o = ocupacao();
+      $("cond-classe").classList.toggle("show", precisaClasse(o));
+      $("cond-profissao").classList.toggle("show", precisaProfissao(o));
+      $("cond-pagamento").classList.toggle("show", !!o);
+      $("valor").textContent = CONFIG.VALORES[o] || "";
+      $("ocupacao-field").classList.remove("invalid");
+      form.querySelectorAll(".choice").forEach(c => c.classList.toggle("on", c.querySelector("input").checked));
+    }));
+
+    /* ---------- Comprovativo: imagem (comprimida) ou PDF ---------- */
+    const drop = $("drop");
+    const fileInput = $("foto");
+    ["dragenter", "dragover"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("drag"); }));
+    ["dragleave", "drop"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove("drag"); }));
+    drop.addEventListener("drop", e => { if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]); });
+    fileInput.addEventListener("change", () => { if (fileInput.files[0]) handleFile(fileInput.files[0]); });
+    $("remove").addEventListener("click", clearFile);
+
+    function clearFile() {
+      fileData = null;
+      fileInput.value = "";
+      $("preview").classList.remove("show");
+      drop.style.display = "";
+    }
+
+    function fieldError(field, msg) {
+      field.querySelector(".error-msg").textContent = msg;
+      field.classList.add("invalid");
+    }
+
+    async function handleFile(file) {
+      const field = $("foto-field");
+      field.classList.remove("invalid");
+      const isPdf = file.type === "application/pdf" || /\.pdf$/i.test(file.name);
+      const isImg = /^image\/(jpeg|png)$/.test(file.type) || /\.(jpe?g|png)$/i.test(file.name);
+      if (!isPdf && !isImg) { clearFile(); return fieldError(field, "Formato não aceite. Usa JPG, PNG ou PDF."); }
+      if (file.size > CONFIG.TAMANHO_MAX) { clearFile(); return fieldError(field, "Ficheiro demasiado grande (máx. 10 MB)."); }
+
+      try {
+        if (isPdf) {
+          fileData = { base64: await toBase64(file), mimeType: "application/pdf", name: file.name, size: file.size };
+          $("preview-img").style.display = "none";
+          $("pdf-icon").style.display = "grid";
+        } else {
+          fileData = await compressImage(file);
+          $("preview-img").src = `data:${fileData.mimeType};base64,${fileData.base64}`;
+          $("preview-img").style.display = "";
+          $("pdf-icon").style.display = "none";
+        }
+        $("preview-info").textContent = `${file.name} · ${(fileData.size / 1024).toFixed(0)} KB`;
+        $("preview").classList.add("show");
+        drop.style.display = "none";
+      } catch (err) {
+        console.error(err);
+        clearFile();
+        fieldError(field, "Não foi possível ler este ficheiro. Tenta outro JPG, PNG ou PDF.");
+      }
+    }
+
+    function toBase64(file) {
+      return new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onload = () => resolve(String(r.result).split(",")[1]);
+        r.onerror = reject;
+        r.readAsDataURL(file);
+      });
+    }
+
+    function loadImage(file) {
+      return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("decode")); };
+        img.src = url;
+      });
+    }
+
+    async function compressImage(file) {
+      const img = await loadImage(file);
+      let maxSide = CONFIG.IMAGEM_LADO_MAX, quality = 0.85, dataUrl;
+      for (let i = 0; i < 8; i++) {
+        const scale = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
+        const w = Math.round(img.naturalWidth * scale), h = Math.round(img.naturalHeight * scale);
+        const c = document.createElement("canvas");
+        c.width = w; c.height = h;
+        const ctx = c.getContext("2d");
+        ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        dataUrl = c.toDataURL("image/jpeg", quality);
+        const bytes = Math.ceil((dataUrl.length - dataUrl.indexOf(",") - 1) * 3 / 4);
+        if (bytes <= CONFIG.IMAGEM_TAMANHO_ALVO) break;
+        if (quality > 0.6) quality -= 0.1; else maxSide = Math.round(maxSide * 0.8);
+      }
+      const base64 = dataUrl.split(",")[1];
+      return { base64, mimeType: "image/jpeg", name: (file.name.replace(/\.[^.]+$/, "") || "comprovativo") + ".jpg", size: Math.ceil(base64.length * 3 / 4) };
+    }
+
+    /* ---------- Validação ---------- */
+    function validate() {
+      let first = null;
+      form.querySelectorAll(".field").forEach(f => f.classList.remove("invalid"));
+      const mark = (el, msg) => {
+        const f = el.closest(".field");
+        if (msg) f.querySelector(".error-msg").textContent = msg;
+        f.classList.add("invalid");
+        if (!first) first = f;
+      };
+
+      if ($("nome").value.trim().length < 3) mark($("nome"));
+
+      const nasc = $("nascimento").value;
+      if (!nasc) mark($("nascimento"), "Indica a tua data de nascimento.");
+      else if (nasc > iso(dataLimite())) mark($("nascimento"), `Lamentamos, a participação é exclusiva para maiores de ${CONFIG.IDADE_MINIMA} anos.`);
+      else if (nasc < "1900-01-01") mark($("nascimento"), "Data de nascimento inválida.");
+
+      if (!$("pai").value.trim()) mark($("pai"));
+      if (!$("mae").value.trim()) mark($("mae"));
+
+      const o = ocupacao();
+      if (!o) mark($("ocupacao-field").querySelector("input"));
+      if (precisaClasse(o) && !$("classe").value.trim()) mark($("classe"));
+      if (precisaProfissao(o) && !$("profissao").value.trim()) mark($("profissao"));
+
+      if (!fileData) mark($("foto"), "Anexa o comprovativo de pagamento.");
+      if (!$("consentimento").checked) mark($("consentimento"));
+
+      if (first) first.scrollIntoView({ behavior: "smooth", block: "center" });
+      return !first;
+    }
+
+    form.addEventListener("input", e => {
+      const f = e.target.closest(".field");
+      if (f) f.classList.remove("invalid");
+    });
+
+    /* ---------- Envio ---------- */
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      $("alert").classList.remove("show");
+      if (!validate()) return;
+      if (!CONFIG.SCRIPT_URL || CONFIG.SCRIPT_URL.startsWith("COLE_AQUI")) {
+        return showAlert("O formulário ainda não está ligado ao Google Apps Script (falta o SCRIPT_URL).");
+      }
+      const o = ocupacao();
+      const payload = {
+        nome: $("nome").value.trim(),
+        nascimento: $("nascimento").value,
+        pai: $("pai").value.trim(),
+        mae: $("mae").value.trim(),
+        ocupacao: o,
+        classe: precisaClasse(o) ? $("classe").value.trim() : "",
+        profissao: precisaProfissao(o) ? $("profissao").value.trim() : "",
+        consentimento: $("consentimento").checked,
+        website: $("website").value,
+        comprovativo: fileData
+      };
+      setLoading(true);
+      try {
+        const res = await fetch(CONFIG.SCRIPT_URL, { method: "POST", body: JSON.stringify(payload) });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || "Erro desconhecido");
+        showSuccess(payload.nome, data.ref);
+      } catch (err) {
+        console.error(err);
+        showAlert("Não foi possível enviar a inscrição. Verifica a tua ligação à internet e tenta novamente. (" + err.message + ")");
+      } finally {
+        setLoading(false);
+      }
+    });
+
+    function setLoading(on) {
+      $("submit").disabled = on;
+      $("submit").classList.toggle("loading", on);
+      $("submit-label").textContent = on ? "A enviar…" : "Enviar inscrição";
+    }
+    function showAlert(msg) { $("alert").textContent = msg; $("alert").classList.add("show"); }
+    function showSuccess(nome, ref) {
+      form.style.display = "none";
+      $("success-name").textContent = nome.split(" ")[0];
+      $("success-ref").textContent = ref || "";
+      $("success").classList.add("show");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    $("again").addEventListener("click", () => {
+      form.reset(); clearFile();
+      form.querySelectorAll(".choice").forEach(c => c.classList.remove("on"));
+      ["cond-classe", "cond-profissao", "cond-pagamento"].forEach(id => $(id).classList.remove("show"));
+      form.style.display = "";
+      $("success").classList.remove("show");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
