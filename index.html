@@ -5,22 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Inscrição — Evento Entre Parentes</title>
   <meta name="description" content="Inscrição para o Evento Entre Parentes (maiores de 15 anos).">
-  <meta name="theme-color" content="#FF5106">
+  <meta name="theme-color" content="#2d6a44">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@800;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #fafafa;
+      --bg: #eaf8f0;
       --surface: #ffffff;
-      --field: #f5f5f5;
-      --ink: #0c0c0c;
-      --muted: #666666;
-      --soft: #9a9a9a;
-      --line: #ececec;
-      --accent: #ff5106;
-      --accent-dark: #e04500;
-      --accent-tint: #fff1ea;
+      --field: #f1f7f3;
+      --ink: #143522;
+      --muted: #4d6357;
+      --soft: #87998f;
+      --line: #d9eadf;
+      --accent: #2d6a44;
+      --accent-dark: #1f5034;
+      --accent-tint: #e1f3e8;
+      --deep: #163d28;
+      --brown: #7b2d10;
+      --gold: #e3aa45;
+      --gold-grad: linear-gradient(90deg, #7b2d10 0%, #b5601f 50%, #e3aa45 100%);
       --ok: #12a150;
       --err: #e5341d;
       --r-sm: 12px;
@@ -31,8 +35,8 @@
     * { box-sizing: border-box; }
     html, body { margin: 0; }
     body {
-      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg) radial-gradient(ellipse 90% 700px at 50% 0%, #a9f0cc 0%, #c9f6df 40%, rgba(234,248,240,0) 100%) no-repeat;
       color: var(--muted);
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
@@ -45,8 +49,9 @@
       -webkit-mask-image: radial-gradient(ellipse 70% 80% at 50% 0%, #000 30%, transparent 75%);
               mask-image: radial-gradient(ellipse 70% 80% at 50% 0%, #000 30%, transparent 75%);
     }
-    .pixels { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88'%3E%3Cg fill='%23ededed'%3E%3Crect x='3' y='3' width='16' height='16' rx='2'/%3E%3Crect x='47' y='25' width='16' height='16' rx='2'/%3E%3Crect x='25' y='47' width='16' height='16' rx='2' fill='%23f3f3f3'/%3E%3Crect x='69' y='69' width='16' height='16' rx='2'/%3E%3Crect x='69' y='3' width='16' height='16' rx='2' fill='%23f3f3f3'/%3E%3C/g%3E%3C/svg%3E"); background-size: 88px 88px; }
-    .spark { position: absolute; width: 14px; height: 14px; border-radius: 3px; background: var(--accent); z-index: 0; }
+    .pixels { background: repeating-radial-gradient(ellipse at 50% 38%, rgba(255,255,255,0) 0 46px, rgba(255,255,255,.35) 52px, rgba(255,255,255,0) 60px 96px); }
+    .curves { position: absolute; top: 0; left: 0; width: 100%; height: 700px; z-index: 0; pointer-events: none; }
+    .spark { position: absolute; width: 12px; height: 12px; border-radius: 50%; background: var(--gold-grad); z-index: 0; }
     .spark.s1 { top: 330px; left: 4%; opacity: .9; }
     .spark.s2 { top: 430px; left: 9%; opacity: .45; }
     .spark.s3 { top: 250px; right: 6%; opacity: .6; }
@@ -64,34 +69,53 @@
       box-shadow: 0 1px 2px rgba(0,0,0,.03), 0 8px 24px rgba(0,0,0,.04);
     }
     .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 600; font-size: 1.05rem; letter-spacing: -.01em; }
-    .brand svg { width: 26px; height: 26px; }
+    .brand svg { width: 34px; height: 34px; }
     .status {
       display: inline-flex; align-items: center; gap: 8px;
-      background: var(--ink); color: #fff; font-size: .85rem; font-weight: 500;
+      background: var(--deep); color: #fff; font-size: .85rem; font-weight: 500;
       padding: 9px 16px; border-radius: var(--pill);
     }
     .status i { width: 8px; height: 8px; border-radius: 50%; background: #2ee27a; box-shadow: 0 0 0 3px rgba(46,226,122,.25); }
+
+    .brand, .status { white-space: nowrap; }
+    @media (max-width: 420px) { .brand { font-size: .95rem; gap: 8px; } .brand svg { width: 28px; height: 28px; } .status { font-size: .78rem; padding: 8px 12px; } .nav { padding-left: 14px; } }
 
     /* ---------- Hero ---------- */
     .hero { text-align: center; padding: 64px 0 40px; }
     .badge {
       display: inline-flex; align-items: center; gap: 8px;
-      border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+      border: 0; background: var(--accent); color: #fff;
       padding: 6px 14px; border-radius: var(--pill);
       font-size: .78rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase;
     }
-    .badge b { color: var(--accent); font-weight: 600; }
-    h1 {
-      color: var(--ink); font-weight: 500; letter-spacing: -.035em; line-height: 1.05;
-      font-size: clamp(2.3rem, 7vw, 3.9rem); margin: 20px 0 16px;
+    .badge b { color: var(--gold); font-weight: 700; }
+    h1 { margin: 18px 0 18px; line-height: 1; }
+    h1 small {
+      display: block; font-family: "Montserrat", sans-serif; font-size: clamp(.95rem, 2.6vw, 1.15rem);
+      font-weight: 600; letter-spacing: .32em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px;
     }
-    h1 span { color: var(--accent); }
+    h1 span {
+      display: inline-block; font-family: "Playfair Display", Georgia, serif; font-weight: 900;
+      font-size: clamp(3rem, 12vw, 5.6rem); letter-spacing: -.01em; line-height: .95; text-transform: uppercase;
+      background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+      padding-bottom: .05em;
+    }
+    .tema {
+      display: flex; align-items: center; gap: 14px; max-width: 560px; margin: 0 auto 22px; text-align: left;
+      background: var(--deep); color: #fff; border-radius: var(--r-md); padding: 12px 18px 12px 12px;
+      box-shadow: 0 14px 30px -18px rgba(22,61,40,.8);
+    }
+    .tema b {
+      flex: none; background: var(--gold-grad); color: #fff; border-radius: 8px; padding: 6px 14px;
+      font-family: "Playfair Display", Georgia, serif; font-style: italic; font-weight: 800; font-size: 1.05rem;
+    }
+    .tema span { font-size: .82rem; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; line-height: 1.35; }
     .lead { max-width: 520px; margin: 0 auto; font-size: 1.08rem; }
     .lead strong { color: var(--ink); font-weight: 500; }
     .meta { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 22px; }
     .meta:empty { display: none; }
     .meta span {
-      background: var(--surface); border: 1px solid var(--line); color: var(--ink);
+      background: rgba(255,255,255,.8); border: 1px solid var(--line); color: var(--ink);
       padding: 8px 16px; border-radius: var(--pill); font-size: .9rem; font-weight: 500;
     }
 
@@ -109,7 +133,7 @@
     .sec-num {
       flex: none; width: 40px; height: 40px; border-radius: var(--r-sm);
       display: grid; place-items: center; font-weight: 600; font-size: .9rem;
-      background: var(--accent-tint); color: var(--accent);
+      background: var(--gold-grad); color: #fff;
     }
     .sec-head h2 { margin: 0; color: var(--ink); font-weight: 500; font-size: 1.3rem; letter-spacing: -.02em; }
     .sec-head p { margin: 0; font-size: .88rem; }
@@ -118,7 +142,7 @@
     .row { display: grid; gap: 0 14px; grid-template-columns: 1fr; }
     @media (min-width: 600px) { .row.two { grid-template-columns: 1fr 1fr; } }
     label { display: block; color: var(--ink); font-weight: 500; font-size: .9rem; margin-bottom: 8px; }
-    .req { color: var(--accent); }
+    .req { color: var(--brown); }
     .hint { color: var(--soft); font-size: .82rem; margin-top: 6px; }
 
     input[type=text], input[type=email], input[type=tel], input[type=number], input[type=date], select, textarea {
@@ -127,13 +151,14 @@
       background: var(--field); transition: border-color .15s, box-shadow .15s, background .15s;
       -webkit-appearance: none; appearance: none; min-height: 52px;
     }
+    select { cursor: pointer; padding-right: 44px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%232d6a44' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; }
     input::placeholder, textarea::placeholder { color: #b3b3b3; }
-    input:hover, select:hover, textarea:hover { background: #f0f0f0; }
+    input:hover, select:hover, textarea:hover { background: #e9f3ed; }
     input:focus, select:focus, textarea:focus {
       outline: none; background: #fff; border-color: var(--accent);
-      box-shadow: 0 0 0 4px rgba(255,81,6,.12);
+      box-shadow: 0 0 0 4px rgba(45,106,68,.12);
     }
-    .invalid input[type=text], .invalid input[type=date], .invalid .drop { border-color: var(--err); background: #fff6f5; }
+    .invalid input[type=text], .invalid input[type=date], .invalid select, .invalid .drop { border-color: var(--err); background: #fff6f5; }
     .error-msg { display: none; align-items: center; gap: 6px; color: var(--err); font-size: .82rem; margin-top: 6px; }
     .error-msg::before { content: "!"; display: inline-grid; place-items: center; width: 15px; height: 15px; border-radius: 50%; background: var(--err); color: #fff; font-size: .65rem; font-weight: 700; flex: none; }
     .invalid .error-msg { display: flex; }
@@ -149,7 +174,7 @@
       display: flex; flex-direction: column; gap: 12px;
       transition: border-color .15s, box-shadow .15s, transform .1s;
     }
-    .choice:hover { border-color: #d6d6d6; }
+    .choice:hover { border-color: #b9d6c3; }
     .choice:active { transform: scale(.99); }
     .choice input { position: absolute; opacity: 0; pointer-events: none; }
     .choice .ico {
@@ -168,10 +193,10 @@
       position: absolute; top: 16px; right: 16px; width: 20px; height: 20px; border-radius: 50%;
       border: 1.5px solid #d0d0d0; transition: all .15s;
     }
-    .choice.on { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(255,81,6,.10); }
+    .choice.on { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(45,106,68,.10); }
     .choice.on .ico { background: var(--accent); color: #fff; }
     .choice.on .dot { border: 6px solid var(--accent); }
-    .choice:has(input:focus-visible) { box-shadow: 0 0 0 4px rgba(255,81,6,.25); }
+    .choice:has(input:focus-visible) { box-shadow: 0 0 0 4px rgba(45,106,68,.25); }
     .invalid .choice { border-color: var(--err); }
 
     .cond { display: none; animation: rise .25s ease; }
@@ -184,19 +209,19 @@
     /* ---------- Cartão de pagamento (preto) ---------- */
     .pay {
       position: relative; overflow: hidden;
-      background: var(--ink); color: #fff; border-radius: var(--r-md);
+      background: var(--deep); color: #fff; border-radius: var(--r-md);
       padding: 22px 22px 20px;
     }
     .pay::after {
       content: ""; position: absolute; right: -40px; top: -40px; width: 160px; height: 160px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(255,81,6,.55), rgba(255,81,6,0) 70%);
+      background: radial-gradient(circle, rgba(227,170,69,.55), rgba(227,170,69,0) 70%);
     }
-    .pay-label { font-size: .8rem; color: #a3a3a3; text-transform: uppercase; letter-spacing: .08em; }
+    .pay-label { font-size: .8rem; color: #a9c9b5; text-transform: uppercase; letter-spacing: .08em; }
     .pay-value { font-size: 2rem; font-weight: 500; letter-spacing: -.03em; margin: 2px 0 16px; }
-    .pay-value strong { font-weight: 500; }
+    .pay-value strong { font-weight: 600; color: var(--gold); }
     .pay-data {
       white-space: pre-line; font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
-      font-size: .85rem; color: #e5e5e5; line-height: 1.7; position: relative; z-index: 1;
+      font-size: .85rem; color: #e4f1e9; line-height: 1.7; position: relative; z-index: 1;
     }
     .copy {
       position: relative; z-index: 1; margin-top: 14px;
@@ -211,14 +236,14 @@
     /* ---------- Upload ---------- */
     .drop {
       display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 0;
-      border: 1.5px dashed #d9d9d9; border-radius: var(--r-md); background: #fcfcfc;
+      border: 1.5px dashed #b9d6c3; border-radius: var(--r-md); background: #f8fcf9;
       padding: 30px 20px; text-align: center; cursor: pointer;
       transition: border-color .15s, background .15s;
     }
     .drop:hover, .drop.drag { border-color: var(--accent); background: var(--accent-tint); }
     .drop input { display: none; }
     .drop .up {
-      width: 52px; height: 52px; border-radius: 50%; background: var(--ink); color: #fff;
+      width: 52px; height: 52px; border-radius: 50%; background: var(--accent); color: #fff;
       display: grid; place-items: center;
     }
     .drop .up svg { width: 22px; height: 22px; }
@@ -242,7 +267,7 @@
       flex: none; background: var(--field); border: 0; color: var(--ink); font: inherit; font-size: .85rem; font-weight: 500;
       padding: 8px 14px; border-radius: var(--pill); cursor: pointer;
     }
-    .preview button:hover { background: #ebebeb; }
+    .preview button:hover { background: #e1efe6; }
 
     /* ---------- Consentimento ---------- */
     .check {
@@ -258,12 +283,12 @@
     button.submit {
       width: 100%; margin-top: 26px; padding: 17px 24px; min-height: 58px;
       font: inherit; font-weight: 500; font-size: 1.02rem;
-      color: #fff; background: var(--accent); border: 0; border-radius: var(--pill);
-      cursor: pointer; transition: background .15s, transform .05s, box-shadow .15s;
+      color: #fff; background: var(--gold-grad); background-size: 140% 100%; background-position: 0 0; border: 0; border-radius: var(--pill);
+      cursor: pointer; transition: background-position .25s, transform .05s, box-shadow .15s;
       display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-      box-shadow: 0 10px 24px -10px rgba(255,81,6,.7);
+      box-shadow: 0 10px 24px -10px rgba(123,45,16,.7);
     }
-    button.submit:hover { background: var(--accent-dark); }
+    button.submit:hover { background-position: 100% 0; }
     button.submit:active { transform: translateY(1px); }
     button.submit:disabled { opacity: .75; cursor: progress; }
     button.submit .arrow { width: 18px; height: 18px; transition: transform .15s; }
@@ -295,21 +320,25 @@
     .success h2 { color: var(--ink); font-weight: 500; letter-spacing: -.03em; font-size: 2rem; margin: 0 0 8px; }
     .success .ref-box {
       display: inline-flex; flex-direction: column; gap: 2px; margin-top: 18px;
-      background: var(--ink); color: #fff; border-radius: var(--r-md); padding: 14px 26px;
+      background: var(--deep); color: #fff; border-radius: var(--r-md); padding: 14px 26px;
     }
-    .success .ref-box small { color: #a3a3a3; font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; }
-    .success .ref { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 1.4rem; letter-spacing: .04em; }
+    .success .ref-box small { color: #a9c9b5; font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; }
+    .success .ref { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 1.4rem; letter-spacing: .04em; color: var(--gold); }
     .success .again {
       margin-top: 24px; background: #fff; color: var(--ink); border: 1px solid var(--line);
       padding: 12px 22px; border-radius: var(--pill); font: inherit; font-weight: 500; cursor: pointer;
     }
-    .success .again:hover { border-color: var(--ink); }
+    .success .again:hover { border-color: var(--accent); }
 
     footer { text-align: center; color: var(--soft); font-size: .82rem; padding: 0 16px 40px; }
   </style>
 </head>
 <body>
   <div class="pixels" aria-hidden="true"></div>
+  <svg class="curves" viewBox="0 0 1200 700" preserveAspectRatio="none" fill="none" aria-hidden="true">
+    <path d="M760 0 C 800 120, 960 160, 1060 150 S 1200 190, 1220 230" stroke="#d9963a" stroke-width="1.6" opacity=".8"/>
+    <path d="M-20 520 C 120 500, 260 560, 330 640 S 420 720, 440 740" stroke="#d9963a" stroke-width="1.6" opacity=".6"/>
+  </svg>
   <span class="spark s1" aria-hidden="true"></span>
   <span class="spark s2" aria-hidden="true"></span>
   <span class="spark s3" aria-hidden="true"></span>
@@ -318,10 +347,14 @@
   <div class="wrap">
     <nav class="nav">
       <div class="brand">
-        <svg viewBox="0 0 26 26" fill="none" aria-hidden="true">
-          <circle cx="9" cy="9" r="5.5" fill="#FF5106"/>
-          <circle cx="17" cy="9" r="5.5" fill="#0c0c0c"/>
-          <circle cx="13" cy="17" r="5.5" fill="#FF5106" fill-opacity=".55"/>
+        <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <path d="M5 20 18 9l13 11" stroke="#1f5034" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M8 18v15h16" stroke="#1f5034" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="15" cy="21" r="2.6" fill="#2d6a44"/><path d="M11 31c0-4 2-6 4-6s4 2 4 6" fill="#2d6a44"/>
+          <circle cx="21" cy="23.5" r="2" fill="#2d6a44"/><path d="M18.3 31c0-3 1.2-4.6 2.7-4.6s2.7 1.6 2.7 4.6" fill="#2d6a44"/>
+          <path d="M29 33V21" stroke="#1f5034" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="29" cy="15" r="3.2" fill="#2d6a44"/><circle cx="34" cy="18" r="2.6" fill="#2d6a44"/><circle cx="25" cy="18.5" r="2.4" fill="#2d6a44"/><circle cx="31" cy="21" r="2.2" fill="#e3aa45"/>
+          <path d="M6 35c5-2 9-2 13 0 4-2 8-2 13 0" stroke="#1f5034" stroke-width="2" stroke-linecap="round"/>
         </svg>
         Entre Parentes
       </div>
@@ -329,8 +362,9 @@
     </nav>
 
     <header class="hero">
-      <div class="badge">Encontro de família · <b>15+</b></div>
-      <h1>Inscrição — Evento<br><span>Entre Parentes</span></h1>
+      <div class="badge">3ª Edição · <b>15+</b></div>
+      <h1><small>Inscrição</small><span>Entre<br>Parentes</span></h1>
+      <div class="tema"><b>Tema:</b><span>Preservar o legado, transformar o presente para prosperar no futuro</span></div>
       <p class="lead">Bem-vindo(a)! Estamos felizes por contar contigo neste encontro de família. A participação é <strong>exclusiva para maiores de 15 anos</strong>.</p>
       <div class="meta" id="meta"></div>
     </header>
@@ -368,6 +402,20 @@
               <input type="text" id="mae" maxlength="120" placeholder="Nome completo da mãe">
               <div class="error-msg">Indica o nome da tua mãe.</div>
             </div>
+          </div>
+
+          <div class="field">
+            <label for="tshirt">Tamanho da T-Shirt <span class="req">*</span></label>
+            <select id="tshirt">
+              <option value="" selected disabled>Escolhe o tamanho</option>
+              <option value="S">S</option>
+              <option value="M">M</option>
+              <option value="L">L</option>
+              <option value="XL">XL</option>
+              <option value="2XL">2XL</option>
+              <option value="3XL">3XL</option>
+            </select>
+            <div class="error-msg">Escolhe o tamanho da T-Shirt.</div>
           </div>
         </section>
 
@@ -497,19 +545,20 @@
       SCRIPT_URL: "https://script.google.com/macros/s/AKfycbwvFntXchPiutbB1Kq3GVuevldMkvlfFK0kZCRQPSXkg_SSHwWoztgtsfZVWH8bID1QqQ/exec",
 
       // Detalhes do evento no topo (deixe "" para esconder)
-      DATA: "",
-      LOCAL: "",
+      DATA: "Sábado, 26 de Dezembro · 08h00",
+      LOCAL: "Imetro — Auditório Nobre, Luanda",
+      WHATSAPP: "+244 925 783 741",
 
       IDADE_MINIMA: 15,
       // Valor por ocupação
       VALORES: {
         "Estudante": "2.000 Kz",
-        "Trabalhador": "50.000 Kz",
+        "Trabalhador": "5.000 Kz",
         "Trabalhador-estudante": "3.500 Kz"
       },
 
       // Dados para transferência (aparecem por baixo do valor). Use \n para mudar de linha.
-      DADOS_PAGAMENTO: "IBAN: AO06 0000 0000 0000 0000 0000 0 (substituir)\nTitular: (nome do titular)\nBanco: (nome do banco)",
+      DADOS_PAGAMENTO: "IBAN: AO06 0004 0000 1128 3260 1011 9 \nTitular: Benileydi Manuel da Costa\nBanco: Banco Caixa",
 
       TAMANHO_MAX: 10 * 1024 * 1024,   // 10 MB
       IMAGEM_LADO_MAX: 1800,
@@ -539,6 +588,7 @@
       const meta = $("meta");
       if (CONFIG.DATA) meta.insertAdjacentHTML("beforeend", `<span>📅 ${escapeHtml(CONFIG.DATA)}</span>`);
       if (CONFIG.LOCAL) meta.insertAdjacentHTML("beforeend", `<span>📍 ${escapeHtml(CONFIG.LOCAL)}</span>`);
+      if (CONFIG.WHATSAPP) meta.insertAdjacentHTML("beforeend", `<span><a href="https://wa.me/244925783741">📞 ${escapeHtml(CONFIG.WHATSAPP)}</a></span>`);
       const lim = dataLimite();
       $("nascimento").max = iso(lim);
       $("nascimento").min = "1900-01-01";
@@ -684,6 +734,7 @@
 
       if (!$("pai").value.trim()) mark($("pai"));
       if (!$("mae").value.trim()) mark($("mae"));
+      if (!$("tshirt").value) mark($("tshirt"));
 
       const o = ocupacao();
       if (!o) mark($("ocupacao-field").querySelector("input"));
@@ -716,6 +767,7 @@
         nascimento: $("nascimento").value,
         pai: $("pai").value.trim(),
         mae: $("mae").value.trim(),
+        tshirt: $("tshirt").value,
         ocupacao: o,
         classe: precisaClasse(o) ? $("classe").value.trim() : "",
         profissao: precisaProfissao(o) ? $("profissao").value.trim() : "",
