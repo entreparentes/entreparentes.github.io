@@ -158,7 +158,7 @@
       outline: none; background: #fff; border-color: var(--accent);
       box-shadow: 0 0 0 4px rgba(45,106,68,.12);
     }
-    .invalid input[type=text], .invalid input[type=date], .invalid select, .invalid .drop { border-color: var(--err); background: #fff6f5; }
+    .invalid input[type=text], .invalid input[type=tel], .invalid input[type=date], .invalid select, .invalid .drop { border-color: var(--err); background: #fff6f5; }
     .error-msg { display: none; align-items: center; gap: 6px; color: var(--err); font-size: .82rem; margin-top: 6px; }
     .error-msg::before { content: "!"; display: inline-grid; place-items: center; width: 15px; height: 15px; border-radius: 50%; background: var(--err); color: #fff; font-size: .65rem; font-weight: 700; flex: none; }
     .invalid .error-msg { display: flex; }
@@ -402,6 +402,12 @@
               <input type="text" id="mae" maxlength="120" placeholder="Nome completo da mãe">
               <div class="error-msg">Indica o nome da tua mãe.</div>
             </div>
+          </div>
+
+          <div class="field">
+            <label for="telefone">Número de telefone <span class="req">*</span></label>
+            <input type="tel" id="telefone" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="Ex.: 923 456 789">
+            <div class="error-msg">Indica um número de telefone válido.</div>
           </div>
 
           <div class="field">
@@ -734,6 +740,7 @@
 
       if (!$("pai").value.trim()) mark($("pai"));
       if (!$("mae").value.trim()) mark($("mae"));
+      if (!/^\+?[\d\s().-]{9,20}$/.test($("telefone").value.trim()) || $("telefone").value.replace(/\D/g, "").length < 9) mark($("telefone"));
       if (!$("tshirt").value) mark($("tshirt"));
 
       const o = ocupacao();
@@ -767,6 +774,7 @@
         nascimento: $("nascimento").value,
         pai: $("pai").value.trim(),
         mae: $("mae").value.trim(),
+        telefone: $("telefone").value.trim(),
         tshirt: $("tshirt").value,
         ocupacao: o,
         classe: precisaClasse(o) ? $("classe").value.trim() : "",
